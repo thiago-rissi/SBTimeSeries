@@ -1,5 +1,34 @@
 # SBTimeSeries
 
+## Setup (Python 3.10)
+
+Mac / Linux:
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Windows:
+
+```bash
+py -3.10 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Use the sampler in a new notebook (same folder)
+
+```python
+%run SBTS.ipynb
+
+model = SBTS(data, h=0.2, dt=7/252)   # data: (M, N), without the starting 0
+new = model.sample(1000, seed=0)
+```
+
+The first call takes a few seconds, while Numba compiles.
+
 What is done so far:
 
     (i) SBTS (algorithm in the paper) is fully implemented and more efficient than the paper, runtime for 100 paths is 10x faster.
@@ -10,4 +39,8 @@ General recommendations for the following:
 
     2. If your true model is Markov, use last_weights=True since it will save a lot of computation time when you run the SBTS.
 
-    
+## References
+
+- Authors' code: https://github.com/hamdouchm/SBTimeSeries
+- Choice of h and k: Alouadi et al. (2025), arXiv:2503.02943; De Marco et al. (2026), arXiv:2602.20011
+
